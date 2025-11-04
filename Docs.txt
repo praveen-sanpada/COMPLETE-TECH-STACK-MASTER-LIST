@@ -1,0 +1,1001 @@
+# 🧾 MASTER TECH STACK — Topics & Subtopics (Copy-Paste)
+
+> Use this as a checklist/syllabus. Everything is deduped and grouped by stack.
+
+---
+
+## 🐍 PYTHON STACK (Core → Backend → Data)
+
+### 1) Core Python
+- Syntax & Runtime: variables, scopes, name resolution (LEGB), memory model, GC, refcount
+- OOP: classes, inheritance, MRO, encapsulation, polymorphism, abstraction
+- Advanced Functions: closures, decorators, HOFs, partials, `functools`, `itertools`
+- Iteration & Concurrency: generators/iterators, `yield from`, `asyncio` (tasks, event loop)
+- Types & Data Models: typing, protocols, `dataclasses`, `Enum`, slots, descriptors, dunder methods
+- Performance: profiling (`cProfile`, `py-spy`), caching (`lru_cache`), vectorization (`numpy`)
+- Packaging & Tooling: `venv`, Poetry/Pipenv, wheels, versioning, CLI (Typer/Click)
+- Error Handling & Logging: exceptions, `logging`/structlog, retries/backoff patterns
+
+### 2) Important Algorithms (Python)
+- Data Structures: arrays, linked lists, stacks/queues/deques, heaps, hash maps/sets, tries, DSU/Union-Find
+- Sorting/Searching: quicksort, mergesort, heapsort, counting/radix; binary search variants
+- Graphs: BFS/DFS, Dijkstra, Bellman-Ford, Floyd-Warshall, Toposort, MST (Kruskal/Prim)
+- DP & Greedy: knapsack, LIS/LCS, interval scheduling, coin change, matrix chain
+- Strings: KMP, Z-algo, Rabin-Karp, suffix array/tree (high level), rolling hash
+- Math/Number Theory: GCD/LCM, sieve, modular arithmetic, combinatorics, fast power
+- Geometry (basics): orientation, convex hull (Graham/Andrew)
+- Probabilistic/Sketches (awareness): Bloom filter, HyperLogLog
+- ML Essentials: linear/logistic regression, kNN, SVM, trees, random forest, XGBoost, k-means
+
+### 3) Python Libraries & Packages (by category)
+- Core/Utils: `numpy`, `pandas`, `pydantic`, `dataclasses`, `tqdm`, `rich`, `orjson`, `ujson`
+- Web/API: `fastapi`, `uvicorn[standard]`, `starlette`, `httpx`, `requests`, `jinja2`
+- DB/ORM: `sqlalchemy`, `alembic`, `psycopg[binary,pool]`, `pymysql`, `pymongo`, `redis`
+- Testing/Quality: `pytest`, `pytest-cov`, `hypothesis`, `mypy`, `ruff`, `black`, `isort`
+- Concurrency/Jobs: `asyncio`, `aiohttp`, `celery`, `rq`, `apscheduler`
+- ML/DL: `scikit-learn`, `statsmodels`, `torch`, `torchvision`, `tensorflow`, `keras`, `xgboost`
+- CV: `opencv-python`, `ultralytics` (YOLO), `mediapipe`, `scikit-image`
+- LLM/RAG: `transformers`, `accelerate`, `sentence-transformers`, `langchain`, `llama-index`, `faiss-cpu`, `qdrant-client`, `rank-bm25`, `ragas`, `trulens-eval`
+- Serving/MLOps: `bentoml`, `mlflow`, `grpcio`, `onnx`, `onnxruntime`, `torchserve`
+- Observability: `opentelemetry-sdk`, `opentelemetry-instrumentation-*`, `prometheus-client`
+
+---
+
+## ⚙️ BACKEND — FASTAPI / DJANGO / FLASK
+- API Design: resource modeling, versioning, idempotency, pagination, filtering, ETags
+- FastAPI: async routes, DI, Pydantic models, background tasks, middlewares, CORS, websockets
+- AuthN/Z: OAuth2 + JWT (access/refresh), RBAC/ABAC, scopes/permissions
+- Data Layer: SQLAlchemy + Alembic, indices, migrations (up/down), transactions, isolation, read replicas
+- Caching: Redis (TTL, LFU), cache-aside/write-through, rate-limit, token buckets
+- Files/Streams: chunked uploads, presigned URLs (S3/MinIO)
+- Resilience: timeouts, retries, circuit breakers, bulkheads; idempotency keys
+- Observability: structured logs, tracing (OTel), RED/USE metrics; request IDs & correlation
+
+---
+
+## 🟩 NODE.JS + EXPRESS STACK
+- Runtime & Patterns: event loop, async/await pitfalls, streams, clustering (PM2), worker threads
+- Express Fundamentals: routers, middlewares, error handling, validation (Zod/Joi), file upload (multer)
+- Security: Helmet, CORS, rate limiters, CSRF basics, input sanitation, crypto, argon2/bcrypt
+- Auth & Sessions: JWT (access/refresh/rotation), cookies vs headers, OAuth providers
+- Data Layer: Prisma/TypeORM/Objection (SQL), Mongoose (Mongo); migrations; transactions; indexes
+- Realtime: Socket.IO/ws; rooms, presence, backpressure, scaling with Redis adapter
+- Queues & Jobs: BullMQ/Agenda (Redis), SQS/RabbitMQ (with `amqplib`)
+- Logging & Obs: Pino/Winston, Morgan, OTel Node instrumentation, health/readiness endpoints
+- Testing: Vitest/Jest, Supertest, pact (consumer-driven contracts)
+- Useful Packages:
+  - core: `express`, `zod`, `helmet`, `cors`, `compression`, `pino`, `dotenv`, `dayjs`
+  - db: `prisma`, `pg`, `mongoose`, `ioredis`
+  - auth: `jsonwebtoken`, `argon2`
+  - test: `vitest`, `jest`, `supertest`
+  - tooling: `tsx`, `ts-node`, `nodemon`, `pm2`
+
+---
+
+## ⚛️ REACT + TYPESCRIPT STACK
+- Language/Tooling: strict TS config, path aliases, ESLint + Prettier, Vite or Next.js (app router)
+- Core React: hooks, context, custom hooks, controlled forms, memo/useCallback/useMemo
+- State/Data: Redux Toolkit or Zustand; TanStack Query (server cache), optimistic updates
+- Forms & Validation: React Hook Form + Zod schemas
+- Routing: React Router (Vite) or Next.js routing conventions
+- UI & Styling: TailwindCSS, CSS Modules, shadcn/ui, Radix Primitives, accessibility (ARIA), theming
+- Performance: code-splitting, lazy/Suspense, virtualization, image optimization
+- Testing/QA: Vitest/Jest + React Testing Library, Storybook, Playwright (E2E)
+- Useful Packages:
+  - `react`, `react-dom`, `react-router-dom` (or `next`)
+  - `@tanstack/react-query`, `react-hook-form`, `zod`
+  - `@reduxjs/toolkit` / `zustand`
+  - `axios` or `ky`, `clsx`, `immer`
+  - `tailwindcss`, `@radix-ui/react-*`, `@shadcn/ui`
+
+---
+
+## 🗄️ DATABASES & PERSISTENCE
+- SQL: PostgreSQL/MySQL — schema design, normalization/denormalization, indexes, EXPLAIN/ANALYZE, partitioning, replication
+- NoSQL: MongoDB — schema patterns, aggregation, compound/TTL indexes; Redis — caching, pub/sub, streams, locks
+- Vector: FAISS, Qdrant, pgvector — HNSW/IVF/Flat, cosine/dot/ip, ANN tuning (efSearch, M)
+- ORMs/Migrations: SQLAlchemy + Alembic | Prisma | Django ORM
+- Data Integrity: constraints, checks, FKs, cascade rules; idempotent upserts
+
+---
+
+## 🧠 GENAI / LLM / RAG
+- Embeddings: OpenAI/SBERT/Instructor; dimensionality, normalization, domain-specific models
+- Chunking & Indexing: token-based/sliding/semantic; metadata; hybrid retrieval (BM25 + dense)
+- Retrieval: top-k, MMR, RRF; filters; rerankers (Cross-Encoder, E5-mistral-reranker)
+- Orchestration: LangChain chains/agents/tools; LangGraph (stateful workflows); function/tool calling
+- Evaluation: RAGAS/TruLens; precision/recall, MRR@k, grounding/faithfulness; latency budgets
+- Guardrails/Safety: prompt injection defenses, output filters, PII redaction (Presidio), content policy checks
+- Local LLMs & Optimization: Llama/Mistral/Qwen; quantization (GGUF/INT8/4-bit), vLLM, Flash-Attention
+
+---
+
+## 🎥 COMPUTER VISION (CV)
+- Preprocessing: color spaces, filtering, morphology, contours; `opencv-python`
+- Detection/Recognition: YOLO (Ultralytics), SSD/Faster-RCNN, FaceID (InsightFace/DeepFace)
+- Tracking: SORT/DeepSORT/ByteTrack; multi-object association; re-ID basics
+- Real-time: batching, tiling, half precision, ONNX export, TensorRT basics
+- Embeddings & Matching: feature descriptors, cosine/FAISS, re-rankers
+
+---
+
+## 🤖 ML / DL (General)
+- Classical ML: preprocessing, feature engineering, CV strategies, metrics (F1/AUC/MAE/RMSE)
+- DL: CNN/RNN/GRU/LSTM, Transformers; losses/optimizers; regularization (BN/Dropout/WD)
+- Tooling: PyTorch/TensorFlow/Keras, Lightning; data modules; experiment tracking (MLflow)
+- Export/Serve: TorchScript/ONNX, ONNX Runtime, Triton Inference Server
+
+---
+
+## ⚙️ MLOPS & SERVING
+- Serving Patterns: FastAPI microservices, BentoML, TorchServe; batch vs real-time
+- Model Registry & Lineage: MLflow, HF Hub; versioning, rollbacks
+- Monitoring: data drift, concept drift, canaries/A-B, SLOs; Prometheus + Grafana
+- Scheduling & Pipelines: Airflow/Prefect; feature stores (Feast)
+
+---
+
+## ☁️ CLOUD & DEVOPS
+- Containers: Docker (multi-stage, layers, healthcheck), Docker Compose
+- Kubernetes: pods, services, deployments, HPA, Ingress, Helm
+- CI/CD: GitHub Actions/GitLab CI — lint, test, build, scan, deploy; artifact/version strategy
+- Infra as Code: Terraform/Pulumi; secrets (Vault/KMS/SSM)
+- Observability: ELK/Loki; OTel traces; metrics (RED/USE); dashboards & alerts
+- Networking: API gateway, reverse proxy (Nginx), load balancer; zero-downtime deploys
+
+---
+
+## 🔐 SECURITY (API & Platform)
+- AuthN/Z: OAuth2/OIDC, JWT best practices (rotation, revocation), scopes/roles/policies
+- Web Security: CORS/CSRF/XSS/SSRF/SQLi/NoSQLi, path traversal, deserialization risks
+- Secrets: no hard-coding; KMS/Vault; secret rotation; parameter stores
+- Transport & Storage: TLS/mTLS, at-rest encryption, KDFs (argon2/bcrypt/scrypt)
+- Abuse Controls: rate limiting, CAPTCHA, WAF, audit logging, tamper-evident logs
+
+---
+
+## 🧪 TESTING & QUALITY
+- Levels: unit, integration, contract, e2e, load (Locust/k6), chaos basics
+- Python: `pytest`, fixtures, factories, mocking, property-based (`hypothesis`)
+- JS/TS: Vitest/Jest, RTL, Playwright; API tests with Supertest/Bruno
+- Static & Style: mypy/ruff (Py), ESLint/Prettier (TS); commit hooks (pre-commit Husky)
+- Quality Gates: coverage thresholds, type-check clean, lint clean
+
+---
+
+## 🧱 DESIGN PRINCIPLES (SOLID + Patterns)
+- **S**ingle Responsibility — one reason to change  
+- **O**pen/Closed — extend, don’t modify core
+- **L**iskov Substitution — subtypes honor contracts
+- **I**nterface Segregation — small, focused interfaces
+- **D**ependency Inversion — depend on abstractions
+- Patterns (select): Strategy, Factory, Adapter, Facade, Observer, Decorator, Repository, CQRS, Circuit Breaker
+
+---
+
+## 📌 OPTIONAL / NICE-TO-HAVE
+- GraphQL (schema, resolvers, dataloaders)
+- WebSockets & SSE (presence, retries, idempotency)
+- Payments (Stripe/Razorpay): webhooks, idempotency keys
+- Desktop (Electron/Tauri) basics
+
+
+# 🧾 COMPLETE TECH STACK — MASTER DOC (De-Duplicated, Editor-Ready)
+
+## Table of Contents
+1. Python (Core)
+2. Web APIs (FastAPI, Flask, Django/DRF)
+3. Node.js + Express (TypeScript)
+4. React + TypeScript
+5. Data Science (DS)
+6. Machine Learning (ML)
+7. Deep Learning (DL)
+8. Natural Language Processing (NLP)
+9. GenAI & LLMs (Foundations)
+10. RAG (Retrieval-Augmented Generation)
+11. Computer Vision (CV)
+12. Time-Series Forecasting
+13. Reinforcement Learning (RL)
+14. Recommender Systems
+15. MLOps & Serving
+16. Data Engineering & Pipelines
+17. Databases & Vector Stores
+18. Security
+19. Testing & Quality
+20. System Design & Architecture
+21. Design Principles (SOLID & Patterns)
+22. Developer Productivity & Tooling
+23. DSA (Data Structures & Algorithms)
+24. LLM Model Families → Agent Roles (incl. ChatGPT → all agents)
+25. Agent Patterns & Orchestration Recipes
+26. Install Baselines (Python & Node)
+
+---
+
+## 1) 🐍 Python (Core)
+**Topics**
+- Language & Runtime: variables, scopes (LEGB), memory model, GC, refcount
+- OOP: classes, inheritance, MRO, encapsulation, polymorphism, abstraction
+- Data Model: dunder methods, descriptors, properties, iterator protocol
+- Advanced Functions: closures, decorators, partials, HOFs; `functools`, `itertools`
+- Concurrency: `asyncio` (event loop, tasks), `threading`, `multiprocessing`
+- Types & Data Containers: `typing`/protocols/generics, `dataclasses`, `Enum`, `namedtuple`, `slots`
+- Performance: profiling (`cProfile`, `py-spy`), caching (`lru_cache`), vectorization (`numpy`)
+- Packaging & CLI: `venv`, Poetry/Pipenv, wheels, Typer/Click
+- I/O & HTTP: `pathlib`, `httpx`, `aiohttp`
+- Logging & Errors: `logging`/structlog, retry/backoff
+
+**Core Libs**
+- Compute/Data: `numpy`, `pandas`, `polars`, `pyarrow`
+- Utils/Perf: `orjson`, `ujson`, `tqdm`, `rich`
+- Quality: `ruff`, `black`, `isort`, `mypy`
+
+---
+
+## 2) ⚡ Web APIs (FastAPI / Flask / Django/DRF)
+**FastAPI**
+- Async routes, DI, response models, background tasks
+- Middleware, CORS, WebSockets/streaming
+- Auth: OAuth2 + JWT (access/refresh), RBAC/ABAC
+- OpenAPI docs, validation via Pydantic
+- Deploy: Uvicorn/Gunicorn, Nginx, containers
+
+**Flask**
+- Blueprints, Jinja2, request lifecycle
+- Extensions: Flask-Login, Flask-RESTful, Flask-SQLAlchemy
+
+**Django / DRF**
+- Models/ORM, migrations, signals, admin
+- DRF: serializers, viewsets, permissions, throttling, pagination
+
+**Packages**
+`fastapi`, `starlette`, `uvicorn[standard]`, `flask`, `django`, `djangorestframework`, `pydantic`, `python-jose`, `passlib[bcrypt]`
+
+---
+
+## 3) 🟩 Node.js + Express (TypeScript)
+- Express: routers, middleware, error handling
+- TS setup: tsconfig, path aliases, ESLint/Prettier
+- Security: Helmet, CORS, rate limiting, validation (Zod/Joi)
+- Auth: JWT rotation, sessions, OAuth
+- Realtime: WebSocket/Socket.IO (Redis adapter)
+- Jobs: BullMQ (Redis), RabbitMQ/SQS
+- Logging/Obs: Pino, Morgan, OTel
+
+**Packages**
+`express`, `zod`/`joi`, `helmet`, `cors`, `compression`, `pino`, `dotenv`, `dayjs`, `typescript`, `tsx`, `nodemon`, `pm2`, `prisma`, `pg`, `mongoose`, `ioredis`, `vitest`/`jest`, `supertest`
+
+---
+
+## 4) ⚛️ React + TypeScript
+- Strict TS, hooks, context, custom hooks
+- Forms: React Hook Form + Zod
+- Server State: TanStack Query (caching, optimistic updates)
+- Routing: React Router or Next.js (app router)
+- UI/Styling: TailwindCSS, shadcn/ui, Radix, a11y/ARIA
+- Perf: memo/useCallback/useMemo, lazy/Suspense, code-split
+- Testing: RTL + Vitest/Jest, Storybook, Playwright
+
+**Packages**
+`react`, `react-dom`, `react-router-dom`/`next`, `@tanstack/react-query`, `react-hook-form`, `zod`, `zustand`/`@reduxjs/toolkit`, `axios`/`ky`, `tailwindcss`, `@radix-ui/react-*`, `@shadcn/ui`
+
+---
+
+## 5) 📊 Data Science (DS)
+- EDA, feature engineering, scaling/encoding
+- Leakage prevention, CV schemes (KFold/Stratified/GroupKFold)
+- Metrics & experiment design, A/B testing, causal basics
+
+**Libs**
+`pandas`, `polars`, `numpy`, `scipy`, `statsmodels`, Viz: `matplotlib`, `plotly`, `seaborn` (optional)
+
+---
+
+## 6) 🤖 Machine Learning (ML)
+**Algorithms**
+- Supervised: Linear/Logistic, kNN, Naive Bayes, SVM, Decision Trees, Random Forest, ExtraTrees, XGBoost/LightGBM/CatBoost
+- Unsupervised: k-Means, GMM/EM, DBSCAN/HDBSCAN, Spectral
+- Anomaly: Isolation Forest, One-Class SVM, LOF
+- Feature Selection: L1/L2, RFE, MI, SHAP/Permutation
+- Search: grid/random/Bayesian (Optuna)
+
+**Libs**
+`scikit-learn`, `xgboost`, `lightgbm`, `catboost`, `hdbscan`, `optuna`, `shap`
+
+---
+
+## 7) 🧠 Deep Learning (DL)
+- Tensors/autograd, losses, init, optimizers (SGD/Adam/AdamW)
+- Architectures: MLP, CNN, RNN/LSTM/GRU, Transformers
+- Regularization: dropout, BN/LN, label smoothing, mixup/cutmix
+- Training: schedulers, AMP, grad clipping, early stop, checkpoints
+- Export/Inference: TorchScript/ONNX, ONNX Runtime, quantization, TensorRT
+
+**Libs**
+`torch`, `torchvision`, `torchaudio`, `tensorflow`, `keras`, `pytorch-lightning`, `onnx`, `onnxruntime`
+
+---
+
+## 8) 🗣️ Natural Language Processing (NLP - Classical)
+- Tokenization: whitespace, BPE/WordPiece/SentencePiece
+- Reps: BoW, TF-IDF, n-grams
+- Sequence models: HMM/CRF; word2vec/GloVe/FastText
+- Pipelines: normalize, stopwords, stem/lemma
+
+**Libs**
+`nltk`, `spacy`, `gensim`, `scikit-learn`
+
+---
+
+## 9) ✨ GenAI & LLMs (Foundations)
+- Prompting: few-shot, CoT, tool/function calling, system prompts
+- PEFT: LoRA/QLoRA, Adapters; full fine-tune (when needed)
+- Inference: vLLM/TGI, KV cache, batching, throughput/latency
+- Safety: prompt-injection defenses, content filters, PII redaction
+- Multimodal: image (Diffusers/SD/ControlNet), audio (TTS/STT), video
+
+**Libs**
+`transformers`, `accelerate`, `peft`, `trl`, `sentence-transformers`, Inference: `vllm`, `text-generation-inference`, Diffusion: `diffusers`, `controlnet-aux`, Audio: `torchaudio`, `whisper`
+
+---
+
+## 10) 📚 RAG (Retrieval-Augmented Generation)
+- Ingestion: parsing, cleaning, chunking (token/semantic/sliding), metadata
+- Indexing: dense (embeddings), sparse (BM25), hybrid (RRF/MMR)
+- Retrieval: top-k, filters, attribute search; re-rank (cross-encoders/E5-reranker)
+- Orchestration: chains/graphs, tools, memory, guardrails
+- Evaluation: faithfulness/groundedness, MRR@k, recall@k, latency
+
+**Libs/Tools**
+`langchain`, `langgraph`, `llama-index`, `sentence-transformers`, `rank-bm25`, `faiss-cpu`, `qdrant-client`, `chromadb`, `weaviate-client`, `pinecone-client`, `pgvector`, Eval: `ragas`, `trulens-eval`, Guardrails: `guardrails-ai`, `presidio-analyzer`
+
+---
+
+## 11) 🎥 Computer Vision (CV)
+- Preprocess: color spaces, denoise, morphology, contours
+- Detection: YOLO, SSD, Faster-R-CNN
+- Segmentation: U-Net, DeepLab, Mask R-CNN
+- Tracking: SORT, DeepSORT, ByteTrack; re-ID
+- Face: detectors (MTCNN/RetinaFace), recognition (ArcFace/InsightFace)
+- Optimization: tiling, AMP, ONNX/TensorRT
+
+**Libs**
+`opencv-python`, `ultralytics`, `insightface`, `scikit-image`
+
+---
+
+## 12) ⏱️ Time-Series Forecasting
+**Classical**
+- AR, MA, ARMA, ARIMA, SARIMA/SARIMAX
+- ETS/Holt-Winters, TBATS/BATS, Theta, STL decomposition
+- Multivariate: VAR/VARMAX, VECM
+- Change-point/Anomaly: CUSUM, BOCPD
+
+**Deep Learning**
+- LSTM/GRU seq2seq, Attention
+- TCN, N-BEATS/N-HiTS
+- DeepAR/DeepState/DeepVAR
+- Temporal Fusion Transformer, Informer, PatchTST
+
+**Feature-based & Hybrid**
+- Prophet, auto-ARIMA, boosted trees with lags
+- Global vs local models; hierarchical/probabilistic
+
+**Libs**
+`statsmodels`, `pmdarima`, `prophet`, `orbit-ml`, `kats`, `darts`, `gluonts`, `pytorch-forecasting`, `neuralforecast`, `sktime`
+
+---
+
+## 13) 🕹️ Reinforcement Learning (RL)
+- Value-based: MC, TD(λ), DQN, Rainbow
+- Policy-based: REINFORCE, A2C/A3C
+- Actor-Critic: PPO, DDPG, TD3, SAC
+- Model-based (awareness): MBPO, Dreamer
+
+**Libs**
+`stable-baselines3`, `ray[rllib]`, `gymnasium`, `pettingzoo`
+
+---
+
+## 14) 🎯 Recommender Systems
+- CF (User/Item-KNN), Matrix Factorization (SVD/ALS/BPR)
+- Factorization Machines, Wide & Deep, Two-Tower, Neural CF, SASRec
+- Ranking losses: BPR, WARP, pairwise/listwise
+
+**Libs**
+`implicit`, `lightfm`, `recommenders` (MS), `spotlight`, `tensorflow-recommenders`
+
+---
+
+## 15) ⚙️ MLOps & Serving
+- Packaging artifacts, dependency pinning
+- Serving: FastAPI microservices, BentoML, TorchServe, Triton
+- CI/CD: tests, type checks, security scan, model registry promote/demote
+- Monitoring: data/concept drift, A/B & canaries; SLOs, alerts
+- Feature Stores: Feast (online/offline parity)
+
+**Tools**
+`mlflow`, `bentoml`, `torchserve`, `tritonclient`, Orchestration: `airflow`, `prefect`, `dagster`, Drift: `evidently`, `whylogs`
+
+---
+
+## 16) 🧱 Data Engineering & Pipelines
+- Batch vs streaming, CDC, schema evolution, data contracts
+- ETL/ELT orchestration, backfills, idempotent jobs
+- Large scale: Spark, Dask; columnar (Parquet)
+- Data Quality: expectations, profiling
+
+**Tools**
+`apache-airflow`, `prefect`, `dagster`, `pyspark`, `dask`, `great-expectations`, Storage: S3/MinIO, LakeFS
+
+---
+
+## 17) 🗄️ Databases & Vector Stores
+- SQL: PostgreSQL/MySQL—schema design, indexing, EXPLAIN/ANALYZE, partitioning, replication
+- NoSQL: MongoDB (patterns, aggregation), Redis (cache/pubsub/streams/locks)
+- Vector: FAISS, Qdrant, pgvector, Milvus, Weaviate, Pinecone—Flat/HNSW/IVF; cosine/dot/ip
+
+**ORM & Migrations**
+Python: `sqlalchemy`, `alembic` | Node: `prisma`, `typeorm`
+
+---
+
+## 18) 🔐 Security
+- AuthN/Z: OAuth2/OIDC, JWT rotation/blacklist, RBAC/ABAC
+- Web/API vulns: CORS/CSRF/XSS/SSRF/SQLi/NoSQLi, path traversal, unsafe deserialization
+- Secrets: KMS/Vault/SSM; no hardcoding; rotation
+- Crypto: bcrypt/argon2/scrypt, HKDF; TLS/mTLS
+- Abuse/Controls: rate limiting, WAF, audit/tamper-evident logs
+
+---
+
+## 19) 🧪 Testing & Quality
+- Levels: unit, integration, contract, e2e, load (k6/Locust), chaos (awareness)
+- Test data: fixtures/factories; property-based (Hypothesis)
+- Static/type: mypy/ruff (Py), ESLint/Prettier (TS)
+- API: Schemathesis, Supertest; CI coverage gates
+
+**Tools**
+Python: `pytest`, `pytest-cov`, `hypothesis`, `mypy`, `ruff` | JS/TS: `vitest`/`jest`, `@testing-library/react`, `playwright`
+
+---
+
+## 20) 🏗️ System Design & Architecture
+- Monolith vs microservices; BFF; clean/hexagonal
+- Caching: cache-aside/write-through/write-back; Redis; CDN
+- Messaging: Kafka/RabbitMQ/SQS + outbox/inbox; idempotency keys
+- EDA, CQRS/Saga; retries & DLQs
+- Scalability: horizontal/vertical; sharding/partitioning
+- HA/Fault-tolerance; CAP/PACELC
+- Observability: RED/USE; OTel logs/metrics/traces
+
+---
+
+## 21) 📐 Design Principles (SOLID & Patterns)
+**SOLID** — SRP, OCP, LSP, ISP, DIP  
+**Patterns** — Factory, Builder, Adapter, Facade, Decorator, Proxy, Strategy, Observer, Command, Repository, Unit of Work, Circuit Breaker, Retry+Backoff, Bulkhead, Idempotency Key
+
+---
+
+## 22) 🧰 Developer Productivity & Tooling
+- Dev Containers/VS Code, Makefile/Taskfile, pre-commit hooks
+- Git: conventional commits, trunk-based vs GitFlow
+- Docs: MkDocs/Mermaid/ADR; OpenAPI as source of truth
+- Perf tools: `py-spy`, `line_profiler`, React Profiler
+
+---
+
+## 23) 🧮 DSA (Data Structures & Algorithms)
+**Core Concepts** — Big-O/Ω/Θ (incl. amortized), recursion/recurrences (Master theorem), paradigms (divide&conquer/greedy/DP/backtracking), invariants, randomized algos  
+**Structures** — arrays/strings (prefix/suffix, rolling hash), linked lists, stacks/queues/deques (monotonic), hashing (maps/sets; LRU/LFU), heaps, trees (BST/AVL/RB overview), segment tree, Fenwick/BIT, trie, DSU/Union-Find, sparse table  
+**Patterns** — binary/ternary search, two-pointers/sliding window, sweep line, interval scheduling, Huffman  
+**Graphs** — BFS/DFS, Dijkstra/0-1 BFS/Bellman-Ford, Floyd-Warshall, topo sort & DAG DP, SCC (Kosaraju/Tarjan), bridges/articulation, bipartite, Euler trail, tree DP & LCA (binary lifting)  
+**DP** — knapsack, coin change, LIS/LCS, edit distance, matrix chain, bitmask/interval/tree/grid DP; optimizations (monotone queue, divide&conquer DP, convex hull trick)  
+**Strings** — KMP, Z, Rabin-Karp, Aho-Corasick; suffix array/tree & automaton (awareness)  
+**Geometry** — orientation, segment intersection, convex hull (Graham/Andrew), rotating calipers  
+**Number Theory** — gcd/lcm, fast power, mod inverse/Fermat, sieve, CRT (awareness), nCr mod, Catalan  
+**TS Tricks** — monotone deque, segment tree/Fenwick for ranges, sparse table for RMQ  
+**Python tools** — `collections` (deque/Counter/defaultdict), `heapq`, `bisect`, `itertools`, `functools.lru_cache`, `graphlib.TopologicalSorter`
+
+---
+
+## 24) 🧩 LLM Model Families → Agent Roles (incl. ChatGPT → all agents)
+
+### A) Model Families (typical strengths & notes)
+- **OpenAI (ChatGPT family: GPT-4.x/4o/mini)**  
+  Strengths: tool/function calling, code, reasoning, multimodal (vision/audio).  
+  Typical roles: **Planner, Researcher, Coder, Reviewer, DataAnalyst, RAG-Router, Orchestrator, Guardrail, Evaluator, Summarizer, Extractor, Router**.
+- **Anthropic (Claude 3.x family: Sonnet/Haiku/Opus)**  
+  Strengths: long context, helpfulness, safety; good tool use.  
+  Roles: Planner, Researcher, Reviewer, Summarizer, Guardrail, Orchestrator.
+- **Google (Gemini 1.5 family: Pro/Flash/Ultra)**  
+  Strengths: multimodal, long contexts, tool use.  
+  Roles: Vision-Analyst, Researcher, Summarizer, Planner.
+- **Meta (Llama 3.x Instruct, sizes 8B/70B+)**  
+  Strengths: local/self-host, good instruction following; customizable.  
+  Roles: Local-Coder, RAG-Generator, Summarizer, Router.
+- **Mistral/Mixtral (Small/Medium/Large, 8x7B/8x22B MoE)**  
+  Strengths: fast, cost-effective; solid tool use; self-host options.  
+  Roles: Orchestrator, Coder, Extractor, Summarizer, RAG-Generator.
+- **Qwen 2.x/2.5 (Alibaba)**  
+  Strengths: coding/cot, multilingual; self-host options.  
+  Roles: Coder, Researcher, Extractor, RAG-Generator.
+- **Cohere (Command R / R+)**  
+  Strengths: retrieval-centric chat, tool use, long contexts.  
+  Roles: RAG-Router, Summarizer, Extractor, Evaluator.
+- **Phi-3/mini families**  
+  Strengths: tiny/edge-friendly models.  
+  Roles: Edge-Assistant, Router, Small-task Coder.
+- **DeepSeek / Code-centric models**  
+  Strengths: strong code synthesis/refactor.  
+  Roles: Coder, Reviewer, Test-Writer.
+
+> ⚠️ Choose per constraints: latency, context length, cost, privacy (self-host vs API), multimodality needs.
+
+### B) Standard Agent Archetypes (give each an “agent name”)
+- **PlannerAgent** — decomposes tasks, writes step plans.
+- **ResearchAgent** — web/doc search + source ranking (with citations).
+- **RAGRetrieverAgent** — retrieval (BM25+dense), filters, re-rankers.
+- **GeneratorAgent** — drafts answers grounded in context.
+- **CoderAgent** — implements code, tests, refactors.
+- **ReviewerAgent** — reads diffs, comments, suggests patches.
+- **DataAnalystAgent** — SQL/Pandas, charts, summaries.
+- **SummarizerAgent** — compresses docs by goal (map-reduce refinement).
+- **ExtractorAgent** — structured JSON/YAML extraction (pydantic schema).
+- **RouterAgent** — routes requests to best model/tool/index.
+- **OrchestratorAgent** — supervises graph/state of agents (LangGraph).
+- **GuardrailAgent** — safety/PII/policy checks + redaction.
+- **EvaluatorAgent** — offline eval: faithfulness, MRR@k, BLEU/ROUGE, custom rubrics.
+
+### C) “ChatGPT → all agents” quick map
+> Using ChatGPT family as the **default** brain; specialize via system prompts + tools.
+
+- ChatGPT as **PlannerAgent**: _“Break the goal into sequenced, dependency-aware subtasks with owners, inputs, outputs.”_
+- ChatGPT as **ResearchAgent**: _“Search, gather 5 sources, rank by credibility, output citations + key claims.”_
+- ChatGPT as **CoderAgent**: _“Implement feature X with tests, follow style Y, return diff + commit message.”_
+- ChatGPT as **ReviewerAgent**: _“Review PR for correctness/security/perf, return blocking/nits with evidence.”_
+- ChatGPT as **RAGRetrieverAgent**: _“Query BM25+dense; return top-k chunks + reasons + metadata.”_
+- ChatGPT as **GeneratorAgent**: _“Answer strictly from provided context; cite chunk ids; avoid speculation.”_
+- ChatGPT as **RouterAgent**: _“Decide model = {fast, reasoning, vision}; include rationale + route metadata.”_
+- ChatGPT as **GuardrailAgent**: _“Detect PII/toxicity/policy violations; redact or refuse with reason.”_
+- ChatGPT as **EvaluatorAgent**: _“Score outputs on {faithfulness, helpfulness, brevity}; flag low scores.”_
+
+### D) Orchestration Hints (tools)
+- **LangGraph**: stateful multi-agent DAGs with retries/guards/timeouts.
+- **LangChain**: tools, retrievers, memory, function-calling wrappers.
+- **CrewAI/AutoGen**: role-based multi-agent chats with tool hooks.
+- **Tracing**: OpenTelemetry; save tool call I/O + latency; replay on failures.
+
+---
+
+## 25) 🔧 Agent Patterns & Orchestration Recipes
+- **ReAct** (reasoning + tool use) for search/code/db queries.
+- **Plan-and-Execute**: PlannerAgent → (specialist agents) → ReviewerAgent → Finalizer.
+- **Map-Reduce Summarization**: chunk summaries → reducer → verifier.
+- **Graph-RAG**: entity/relation extraction → graph store → path/rank retrieval → LLM.
+- **Guarded Generation**: GeneratorAgent → GuardrailAgent → fix/rewrite or refuse.
+- **Self-Check**: output → EvaluatorAgent → if fail → regenerate with critique.
+
+---
+
+## 26) 📦 Install Baselines
+
+### Python (typical)
+```bash
+pip install -U numpy pandas polars pyarrow orjson rich tqdm \
+  httpx pydantic fastapi uvicorn[standard] flask django djangorestframework \
+  sqlalchemy alembic psycopg[binary,pool] pymongo redis \
+  scikit-learn xgboost lightgbm catboost hdbscan optuna shap \
+  torch torchvision torchaudio pytorch-lightning onnx onnxruntime \
+  transformers accelerate peft trl sentence-transformers vllm \
+  langchain langgraph llama-index faiss-cpu qdrant-client chromadb rank-bm25 \
+  ragas trulens-eval guardrails-ai presidio-analyzer \
+  opencv-python ultralytics insightface scikit-image \
+  statsmodels pmdarima prophet orbit-ml kats darts gluonts pytorch-forecasting neuralforecast sktime \
+  pytest pytest-cov hypothesis mypy ruff
+
+
+
+# 🧾 COMPLETE TECH STACK — STRUCTURED MASTER LIST (De-duplicated)
+
+## Table of Contents
+
+1. [🐍 Python (Core)](#1--python-core)
+   - Language & Runtime (LEGB, memory model, GC)
+   - OOP (classes, MRO, encapsulation, polymorphism, abstraction)
+   - Python Data Model (dunder methods, descriptors, iterator protocol)
+   - Advanced Functions (closures, decorators, partials, HOFs; `functools`, `itertools`)
+   - Concurrency (`asyncio`, `threading`, `multiprocessing`)
+   - Typing & Validation (`typing`, protocols, generics, `pydantic`)
+   - Data Containers (`dataclasses`, `Enum`, `namedtuple`, `__slots__`)
+   - Performance (profiling `cProfile`/`py-spy`, `lru_cache`, vectorization with `numpy`)
+   - Packaging & CLI (`venv`, Poetry/Pipenv, wheels, Typer/Click)
+   - I/O & Networking (`pathlib`, `httpx`, `aiohttp`)
+   - Logging & Errors (`logging`/structlog, retry/backoff)
+   - Key Libraries: `numpy`, `pandas`, `pyarrow`, `polars`, `orjson`, `rich`, `tqdm`, `httpx`, `requests`, `aiohttp`, `ruff`, `black`, `isort`, `mypy`
+
+2. [⚡ Web APIs (Python): FastAPI / Flask / Django](#2--web-apis-python-fastapi--flask--django)
+   - FastAPI (async routes, DI, Pydantic models, background tasks, CORS/middleware, WebSockets, OpenAPI, Uvicorn/Gunicorn deploy)
+   - Flask (Blueprints, Jinja2, request lifecycle, common extensions, WSGI + Nginx)
+   - Django / DRF (ORM, migrations, signals, admin, DRF serializers/viewsets/permissions/throttling/pagination)
+   - Auth & Security (OAuth2/JWT, RBAC/ABAC)
+   - Common Packages: `fastapi`, `starlette`, `uvicorn[standard]`, `flask`, `django`, `djangorestframework`, `pydantic`, `marshmallow`, `python-jose`, `passlib[bcrypt]`
+
+3. [🟩 Node.js + Express (TypeScript)](#3--nodejs--express-typescript)
+   - Express (routers, middleware, error handling)
+   - TS Setup (tsconfig, path aliases, ESLint/Prettier)
+   - Security (Helmet, CORS, rate limiting, Zod/Joi validation)
+   - Auth (JWT rotation, sessions, OAuth)
+   - Realtime (WebSocket/Socket.IO, Redis adapter)
+   - Jobs/Queues (BullMQ, RabbitMQ/SQS)
+   - Packages: `express`, `zod`/`joi`, `helmet`, `cors`, `compression`, `pino`, `typescript`, `ts-node`, `tsx`, `nodemon`, `pm2`, `prisma`, `pg`, `mongoose`, `ioredis`, `vitest`/`jest`, `supertest`
+
+4. [⚛️ React + TypeScript](#4--react--typescript)
+   - Strict TS, hooks, context, custom hooks
+   - Forms & Validation (React Hook Form + Zod)
+   - Server State (TanStack Query, optimistic updates)
+   - Routing (React Router / Next.js app router)
+   - UI/Styling (TailwindCSS, shadcn/ui, Radix, a11y/ARIA)
+   - Performance (memo/callback/memoization, lazy/Suspense, code-splitting)
+   - Testing (RTL + Vitest/Jest, Storybook, Playwright)
+   - Packages: `react`, `react-dom`, `react-router-dom`/`next`, `@tanstack/react-query`, `react-hook-form`, `zod`, `zustand`/`@reduxjs/toolkit`, `tailwindcss`, `@radix-ui/react-*`, `@shadcn/ui`
+
+5. [📊 Data Science (DS)](#5--data-science-ds)
+   - Data wrangling & EDA, feature engineering & scaling
+   - Feature selection, leakage prevention, target encoding
+   - Sampling & splits (KFold/Stratified/TimeSeries)
+   - Metrics & experiment design (A/B, causal basics)
+   - Libraries: `pandas`, `polars`, `numpy`, `scipy`, `statsmodels`, `matplotlib`, `plotly`, `seaborn`
+
+6. [🤖 Machine Learning (ML)](#6--machine-learning-ml)
+   - Supervised (Linear/Logistic, Naive Bayes, kNN, SVM, Trees, RandomForest, ExtraTrees, XGBoost/LightGBM/CatBoost)
+   - Unsupervised (k-Means, GMM/EM, DBSCAN/HDBSCAN, Spectral)
+   - Anomaly (Isolation Forest, One-Class SVM, LOF, Autoencoders)
+   - Feature Selection (L1/L2, RFE, MI, SHAP/Permutation)
+   - Model Selection (grid/random/Bayesian with Optuna)
+   - Libraries: `scikit-learn`, `xgboost`, `lightgbm`, `catboost`, `hdbscan`, `optuna`, `shap`
+
+7. [🧠 Deep Learning (DL)](#7--deep-learning-dl)
+   - Fundamentals (tensors, autograd, losses, init, optimizers)
+   - Architectures (MLP, CNN, RNN/LSTM/GRU, Transformers, Attention)
+   - Regularization (dropout, BN/LN, label smoothing, mixup/cutmix)
+   - Training (schedulers, AMP, grad clipping, checkpoints, early stop)
+   - Export/Inference (TorchScript/ONNX, ORT, quantization, TensorRT)
+   - Libraries: `torch`, `torchvision`, `torchaudio`, `tensorflow`, `keras`, `pytorch-lightning`, `onnx`, `onnxruntime`
+
+8. [🗣️ Natural Language Processing (NLP)](#8--natural-language-processing-nlp)
+   - Tokenization (whitespace, BPE/WordPiece, SentencePiece)
+   - Classic Representations (BoW, TF-IDF, n-grams)
+   - Sequence Models (HMM/CRF), word2vec/GloVe/FastText
+   - Pipelines (normalize, stopwords, stem/lemma)
+   - Libraries: `nltk`, `spacy`, `gensim`, `scikit-learn`
+
+9. [✨ GenAI & LLMs](#9--genai--llms)
+   - Prompting (few-shot, CoT), tool/function calling, system prompts
+   - PEFT (LoRA/QLoRA, Adapters) & fine-tuning strategies
+   - Inference (vLLM, TGI, KV cache, throughput/latency tuning)
+   - Safety (prompt-injection defenses, content filters, PII redaction)
+   - Multimodal (Diffusers/SD/ControlNet, TTS/STT, video)
+   - Libraries: `transformers`, `accelerate`, `peft`, `trl`, `sentence-transformers`, `vllm`, `text-generation-inference`, `diffusers`, `controlnet-aux`, `torchaudio`, `whisper`, `bark`/`coqui-tts`
+
+10. [📚 RAG (Retrieval-Augmented Generation)](#10--rag-retrieval-augmented-generation)
+    - Ingestion (parsing, cleaning, chunking: token/semantic/sliding, metadata)
+    - Indexing (dense embeddings, BM25, hybrid fusion: RRF/MMR)
+    - Retrieval (k, filters, attribute search), re-ranking (Cross-Encoder/E5-reranker)
+    - Orchestration (chains/graphs, tools, memory, guardrails)
+    - Evaluation (faithfulness/groundedness, MRR@k, recall@k, latency)
+    - Libraries/Tools: `langchain`, `langgraph`, `llama-index`, `sentence-transformers`, `rank-bm25`, `faiss-cpu`, `qdrant-client`, `chromadb`, `weaviate-client`, `pinecone-client`, `pgvector`, `ragas`, `trulens-eval`, `guardrails-ai`, `presidio-analyzer`
+
+11. [🎥 Computer Vision (CV)](#11--computer-vision-cv)
+    - Preprocessing (color spaces, denoise, morphology, contours)
+    - Detection (YOLO, SSD, Faster-R-CNN)
+    - Segmentation (U-Net, DeepLab, Mask R-CNN)
+    - Tracking (SORT, DeepSORT, ByteTrack; re-ID)
+    - Face (MTCNN/RetinaFace; ArcFace/InsightFace)
+    - Optimization (tiling, AMP, ONNX/TensorRT)
+    - Libraries: `opencv-python`, `ultralytics`, `insightface`, `scikit-image`
+
+12. [⏱️ Time-Series Forecasting](#12--time-series-forecasting)
+    - Classical (AR/MA/ARMA/ARIMA, SARIMA/SARIMAX, ETS/Holt-Winters, TBATS/BATS, Theta, STL)
+    - Multivariate (VAR/VARMAX, VECM)
+    - Anomaly/Change-point (CUSUM, BOCPD)
+    - Deep Learning (RNN/LSTM/GRU, seq2seq+attention, TCN, N-BEATS/N-HiTS, DeepAR/DeepState/DeepVAR, TFT, Informer, PatchTST)
+    - Feature-based/Hybrid (Prophet, auto-ARIMA, boosted trees w/ lag features; global vs local; hierarchical/probabilistic)
+    - Libraries: `statsmodels`, `pmdarima`, `prophet`, `orbit-ml`, `kats`, `darts`, `gluonts`, `pytorch-forecasting`, `neuralforecast`, `sktime`
+
+13. [🕹️ Reinforcement Learning (RL)](#13--reinforcement-learning-rl)
+    - Value-based (MC, TD(λ), DQN, Rainbow)
+    - Policy-based (REINFORCE, A2C/A3C)
+    - Actor-Critic (PPO, DDPG, TD3, SAC)
+    - Model-based (MBPO, Dreamer — awareness)
+    - Libraries: `stable-baselines3`, `ray[rllib]`, `gymnasium`, `pettingzoo`
+
+14. [🎯 Recommender Systems](#14--recommender-systems)
+    - Collaborative Filtering (User-/Item-KNN), Matrix Factorization (SVD/ALS/BPR)
+    - Factorization Machines, Wide & Deep, Neural CF, Two-Tower, SASRec
+    - Ranking & Losses (BPR, WARP, pairwise/listwise)
+    - Libraries: `implicit`, `lightfm`, `recommenders` (MS), `spotlight`, `tensorflow-recommenders`
+
+15. [⚙️ MLOps & Serving](#15--mlops--serving)
+    - Packaging (artifacts, signatures, dependency pinning)
+    - Serving (FastAPI microservices, BentoML, TorchServe, Triton)
+    - CI/CD (tests, type checks, security scans, registry promote/demote)
+    - Monitoring (data/concept drift, SLOs, canary/A-B)
+    - Feature Stores (Feast, online/offline parity)
+    - Tools: `mlflow`, `bentoml`, `torchserve`, `tritonclient`, `airflow`, `prefect`, `dagster`, `evidently`, `whylogs`
+
+16. [🧱 Data Engineering & Pipelines](#16--data-engineering--pipelines)
+    - Batch vs streaming; CDC; schema evolution; data contracts
+    - ETL/ELT orchestration; backfills; idempotency
+    - Large-scale processing (Spark, Dask); columnar (Parquet)
+    - Data Quality (expectations, profiling)
+    - Tools: `apache-airflow`, `prefect`, `dagster`, `pyspark`, `dask`, `vaex`, `great-expectations`, storage (S3/MinIO), LakeFS
+
+17. [🗄️ Databases & Vector Stores](#17--databases--vector-stores)
+    - Relational (PostgreSQL/MySQL: schema, indexing, EXPLAIN/ANALYZE, partitioning, replication)
+    - NoSQL (MongoDB: patterns/aggregation/TTL/compound; Redis: cache/pub-sub/streams/locks)
+    - Vector Stores (FAISS, Qdrant, pgvector, Milvus, Weaviate, Pinecone; Flat/HNSW/IVF; cosine/dot/ip)
+    - ORM & Migrations (Python: SQLAlchemy + Alembic; Node: Prisma/TypeORM)
+
+18. [🔐 Security](#18--security)
+    - AuthN/Z (OAuth2/OIDC, JWT rotation/blacklists, RBAC/ABAC)
+    - Web/API Security (CORS, CSRF, XSS, SSRF, SQLi/NoSQLi, path traversal, deserialization)
+    - Secrets & Crypto (KMS/Vault/SSM, bcrypt/argon2/HKDF, TLS/mTLS, JWT signing)
+    - Abuse Controls (rate limiting, WAF, audit/tamper-evident logs)
+    - Libraries: Python (`python-jose`, `passlib[bcrypt]`, `pydantic`), Node (`helmet`, `rate-limiter-flexible`, `argon2`, `jsonwebtoken`)
+
+19. [🧪 Testing & Quality](#19--testing--quality)
+    - Levels (unit, integration, contract, e2e, load: k6/Locust; chaos awareness)
+    - Test Data (fixtures/factories; property-based with Hypothesis)
+    - Static/Type (mypy/ruff for Py; ESLint/Prettier for TS)
+    - API Testing (Schemathesis, Supertest); CI coverage gates
+    - Tools: Python (`pytest`, `pytest-cov`, `hypothesis`, `mypy`, `ruff`), JS/TS (`vitest`/`jest`, `@testing-library/react`, `playwright`)
+
+20. [🏗️ System Design & Architecture](#20--system-design--architecture)
+    - Monolith vs microservices; BFF; clean/hexagonal
+    - Caching (cache-aside/write-through/write-back; Redis; CDN)
+    - Messaging (Kafka/RabbitMQ/SQS; outbox/inbox; idempotency keys)
+    - EDA, CQRS/Saga; retries & DLQs
+    - Scalability (horizontal/vertical; sharding/partitioning)
+    - HA & Fault tolerance; CAP/PACELC
+    - Observability (RED/USE; logs/metrics/traces with OpenTelemetry)
+
+21. [📐 Design Principles (SOLID & Patterns)](#21--design-principles-solid--patterns)
+    - SOLID (SRP, OCP, LSP, ISP, DIP)
+    - Patterns (Factory, Builder, Adapter, Facade, Decorator, Proxy, Strategy, Observer, Command, Repository, Unit of Work, Circuit Breaker, Retry+Backoff, Bulkhead, Idempotency Key)
+
+22. [🧰 Developer Productivity & Tooling](#22--developer-productivity--tooling)
+    - Dev Containers / VS Code; Makefile/Taskfile; pre-commit hooks
+    - Git (conventional commits; trunk-based vs GitFlow)
+    - Docs (MkDocs, Mermaid, ADR; OpenAPI as source of truth)
+    - Perf Tools (`py-spy`, `line_profiler`, React Profiler)
+
+
+# 📑 FULL TABLE OF CONTENTS — COMPLETE TECH STACK MASTER DOC
+
+0) How to use this doc
+   - Checkboxes usage
+   - Cost planning with LLM Model Catalog & Costs
+   - Dedup strategy (one section per stack)
+
+1) Python (Core → Advanced)
+   - Language basics (variables, types, truthiness, slicing, mutability, deepcopy, scope/LEGB)
+   - Functions (args/kwargs, closures, decorators, partials, higher-order)
+   - OOP & Data Model (classes, dunder methods `__repr__`, `__iter__`, context mgrs, rich comparisons)
+   - Typing & Validation (`typing` Protocols/TypedDict, `pydantic`, `typeguard`, MyPy vs runtime)
+   - Data containers (`dataclasses`, `Enum`, `NamedTuple`, `__slots__`)
+   - Concurrency (`asyncio` tasks/loop/cancel, `threading`, `multiprocessing`, `concurrent.futures`)
+   - Performance (profiler `cProfile`/`line_profiler`, cache `lru_cache`, memory `tracemalloc`)
+   - Packaging & envs (`pyproject.toml`, wheels, `pipx`, `poetry`, virtualenv)
+   - I/O & parsing (`pathlib`, `json`, `yaml`, `tomli`, `orjson`, `ujson`)
+   - Testing (`pytest` fixtures/param, `hypothesis`, coverage)
+   - Logging (`logging`, `loguru`, structured JSON)
+   - Build tools (`ruff`, `black`, `isort`, `pre-commit`)
+   - CPython internals (GIL, refcounting, C-extensions: Cython, `ctypes`/`cffi`)
+   - Numerics & data (`numpy`, `pandas`, `polars`, `pyarrow`, `dask`/`modin`)
+
+2) Backend APIs (FastAPI, Flask, Django, Node/Express)
+  2.1) FastAPI
+      - Routing & DI; path/query/body validation (Pydantic)
+      - Middleware (CORS/GZip), background tasks, WebSockets/SSE
+      - Auth (OAuth2/JWT, API keys, rate limit, RBAC/ABAC)
+      - Pagination/filtering/versioning; error handling; custom exceptions
+      - OpenAPI/Swagger; response models
+      - Testing (`pytest` + `httpx` + `anyio`)
+      - Deployment (Uvicorn/Gunicorn, Nginx, containers, autoscaling)
+  2.2) Flask
+      - Blueprints, Jinja2, request lifecycle, context locals
+      - Extensions: Flask-Login/Admin/RESTX/RESTful
+      - 12-factor configs; env settings
+      - Gunicorn + Nginx; CLI & extension hygiene
+  2.3) Django / DRF
+      - ORM models, migrations, signals, query opt (`select_related`)
+      - DRF serializers/viewsets/permissions/throttling/pagination
+      - Admin customization, auth, caching (per-view/site)
+      - Channels (WebSockets), async views
+      - Scaling (read replicas, sharding), Celery/RQ
+  2.4) Node.js / Express
+      - Routing/middleware/error handling; `helmet`, `cors`
+      - Auth (Passport/JWT, cookies/session, CSRF)
+      - Data (Prisma/TypeORM/Mongoose); Zod validation
+      - Jobs (BullMQ/RSMQ), workers/schedulers
+      - Observability (pino/winston, OpenTelemetry, Prometheus)
+      - Testing (Jest + Supertest)
+      - PM2/Cluster; streaming & Socket.IO
+
+3) Databases & Persistence
+  3.1) SQL (PostgreSQL/MySQL/SQLite)
+      - Modeling/normalization; indexes (BTREE/GIN/GIST, partial)
+      - Query plans (`EXPLAIN ANALYZE`), window functions
+      - Transactions (ACID, isolation, deadlocks)
+      - Partitioning/sharding; replication/failover
+      - Migrations (Alembic/Flyway/Liquibase)
+  3.2) NoSQL
+      - MongoDB (schema patterns, aggregations, TTL/compound indexes, change streams)
+      - Redis (cache, pub/sub, streams, locks, rate limiting)
+  3.3) Vector Stores
+      - Qdrant, FAISS, Chroma, pgvector, Weaviate, Pinecone
+      - Index types (HNSW, IVF, PQ/OPQ); metrics (cosine/dot/L2); recall/latency
+
+4) System Design & Architecture
+   - Monolith vs microservices; hexagonal/clean architecture
+   - API gateway & reverse proxy; service mesh (Istio/Linkerd)
+   - Event-driven (Kafka/RabbitMQ/SQS), outbox/inbox, idempotency, retries, DLQ
+   - Caching tiers (client→CDN→edge→app→DB); write-through/back
+   - CQRS/Saga; eventual consistency; CAP & PACELC
+   - Resilience (circuit breakers, bulkheads, load shedding, rate limits)
+   - Multitenancy, partition keys, hot-key mitigation
+   - Object storage (S3/MinIO), presigned URLs, lifecycle
+
+5) Security & Compliance
+   - AuthN/Z (OAuth2/OIDC, JWT rotation/blacklist, mTLS)
+   - OWASP API Top 10, SSRF/RCE/injection defenses
+   - Password hashing (bcrypt/argon2); secrets (Vault/KMS)
+   - PII detection/redaction, DLP, audit logs, tamper evidence
+   - Supply chain (SBOM, pinning, sigstore, SLSA)
+   - Threat modeling, zero trust, VPC isolation
+
+6) DevOps, Cloud & CI/CD
+   - Docker (layers, multi-stage, buildx), Compose
+   - Kubernetes (Deployments/Jobs/CronJobs, HPA, Ingress, Services, Helm)
+   - CI/CD (GHA/GitLab/Jenkins), canary/blue-green/feature flags
+   - IaC (Terraform/Pulumi), secrets, env per stage
+   - Observability (Prometheus, Grafana, Loki/ELK, Jaeger/OpenTelemetry)
+   - Cloud: AWS (EC2/ECS/EKS/Lambda, S3, RDS), GCP (GKE/Cloud Run/Vertex), Azure (AKS)
+
+7) Data Structures & Algorithms (DSA)
+  7.1) Core DS
+      - Arrays/strings, linked lists, stacks, queues/deques
+      - Hash tables; heaps/priority queues
+      - Trees (BST, AVL/Red-Black), Trie, Segment Tree, Fenwick (BIT), Treap
+      - Graphs (adj list/matrix); DSU/Union-Find
+  7.2) Algorithms
+      - Sorting (quick/merge/heap/radix), searching (binary/ternary)
+      - Graph (BFS/DFS, Dijkstra, Bellman-Ford, Floyd-Warshall, SPFA, A*, topo sort, SCC, MST)
+      - Strings (KMP, Z, Rabin-Karp, Aho-Corasick, suffix array/tree, LCP, rolling hash)
+      - DP (knapsack, LIS, digit DP, trees/bitmask)
+      - Number theory (gcd/egcd, sieve, modular arithmetic, CRT, fast pow, Miller-Rabin)
+      - Geometry (orientation, convex hull: Graham/Chan, sweep, intersections)
+      - Randomized/approx (reservoir, Bloom, LSH)
+      - Patterns (amortized, two-pointers, sliding window)
+
+8) Machine Learning (Classical)
+  8.1) Workflow
+      - Cleaning, leakage checks, drift; splits (KFold/Stratified/TimeSeries)
+      - Feature engineering (encoding, scaling, interactions, binning)
+      - Models (linear/logistic, GLMs, NB, KNN, SVM, trees, ensembles: RF, XGBoost/LightGBM/CatBoost)
+      - Imbalance (weights, SMOTE, focal); metrics (F1, AUC-PR, MCC)
+      - Tuning (Optuna/Hyperopt/Skopt), ensembling/stacking
+      - Interpretability (SHAP, LIME, PDP/ICE)
+      - Packaging libs (`sklearn`, `xgboost`, `lightgbm`, `catboost`, `statsmodels`, `imblearn`, `mlxtend`)
+
+9) Deep Learning
+  9.1) Foundations
+      - Autograd, init, activations, losses, regularization (dropout, weight decay), BN/LN
+      - Optimizers (SGD, Adam/AdamW, Lion, SAM); schedulers (warmup/cosine)
+      - Training (grad clipping, mixed precision, accumulation, DDP/FSDP)
+  9.2) Architectures
+      - CNNs (ResNet/EfficientNet), detection (YOLO/SSD/RCNN), segmentation (UNet/DeepLab)
+      - RNN/LSTM/GRU, temporal CNNs, seq2seq + attention
+      - Transformers (enc-dec/decoder-only; long-context: RoPE/ALiBi/GLU variants)
+  9.3) Tooling
+      - Frameworks (PyTorch/TensorFlow/Keras), `torchvision`, `timm`, `transformers`, `datasets`, `accelerate`, `peft`, `trl`
+      - Data/exp (`albumentations`, `webdataset`, HF Hub, W&B, MLflow)
+      - Export/serve (ONNX/TorchScript, `onnxruntime`, TensorRT, OpenVINO)
+
+10) Time-Series & Forecasting
+   - Classical (MA/ES, Holt-Winters/ETS, ARIMA/SARIMA/SARIMAX, VAR/VECM)
+   - Modern (Prophet, TBATS, Theta, N-BEATS, TFT, DeepAR/DeepState, PatchTST)
+   - Features (lags/rolling/seasonal, holidays/events)
+   - ML for TS (boosted trees + lags, quantile, hierarchical)
+   - Anomaly/change-point (STL, E-S, CUSUM, Bayesian, matrix profile)
+   - Evaluation (sMAPE, MASE, pinball, coverage; backtesting/rolling origin)
+   - Libs (`statsmodels`, `prophet`, `pmdarima`, `darts`, `gluonts`, `sktime`, `river`, `kats`)
+
+11) GenAI, LLMs & RAG
+  11.1) Tokenization & Embeddings
+      - BPE/WordPiece/SentencePiece; multilingual
+      - Embeddings (`sentence-transformers`, E5/Instructor, OpenAI/Vertex/Anthropic APIs)
+      - Dimensionality, normalization, re-rankers (Cross-Encoder, ColBERT)
+  11.2) Retrieval & RAG Patterns
+      - Chunking (token/semantic/sliding), metadata, citations
+      - Hybrid retrieval (BM25 + dense), filters, MMR/RRF
+      - Orchestration (router → retriever → re-ranker → compressor → generator)
+      - Evaluation (faithfulness/groundedness, Recall@k, MRR, latency)
+      - Guardrails (policies, structured JSON, tool-restricted)
+  11.3) Agentic AI / Tool Use
+      - Tool/func calling, JSON schema, parallel tools, browsing/computer-use, code-exec
+      - Planning (ReAct, MRKL, Tree/Graph-of-Thought, planner-executor, self-reflection)
+      - Memory (episodic/semantic; vector TTL; summaries)
+      - Observability (event logs, OTel traces, evals, replay)
+  11.4) LLM Serving & Optimization
+      - Runtimes (vLLM, TGI, TensorRT-LLM, Ollama)
+      - Throughput/latency (batching, speculative decoding, KV cache)
+      - Quantization (8/4-bit, AWQ/GPTQ/llm.int8, KV offload); PEFT (LoRA/QLoRA)
+      - Safety (jailbreak resistance, content filters, prompt-leak prevention)
+
+12) MLOps & Model Serving
+   - Registries (MLflow, Model Registry, HF Hub)
+   - Real-time vs batch; feature stores; drift/monitoring
+   - Serving (FastAPI services, TorchServe, BentoML, Triton, Ray Serve)
+   - Release (canary/A-B, shadow); cost/perf budgets; autoscaling by QPS/TPS
+
+13) React + TypeScript (Frontend)
+   - App setup (Vite/Next, abs imports, envs, code-split)
+   - State/data (RTK/Zustand; TanStack Query)
+   - Forms/validation (React Hook Form + Zod; a11y)
+   - UI (Tailwind + shadcn/ui; themes; tokens)
+   - Performance (memo/virtualization/Suspense/lazy)
+   - Testing (Jest + RTL + Playwright; Storybook)
+   - Quality (ESLint/Prettier, TS strict, hooks, Chromatic)
+
+14) SOLID & Design Patterns
+   - SOLID (SRP, OCP, LSP, ISP, DIP)
+   - Patterns (Strategy, Factory, Builder, Adapter, Facade, Decorator, Proxy, Observer, Command)
+   - Data/Infra (Repository, Unit of Work)
+   - Resilience (Circuit Breaker, Retry + backoff, Bulkhead, Idempotency key)
+
+15) Python & JS Library Cheat-Sheet (by area)
+   - Data: `pandas`, `polars`, `pyarrow`, `dask`, `duckdb`
+   - Viz: `matplotlib`, `plotly`, `altair`, `seaborn`
+   - ML: `scikit-learn`, `xgboost`, `lightgbm`, `catboost`, `optuna`, `pycaret`
+   - DL/NLP: `torch`, `tensorflow`, `keras`, `transformers`, `datasets`, `accelerate`, `sentence-transformers`, `peft`, `trl`
+   - CV: `opencv-python`, `ultralytics`, `albumentations`, `scikit-image`, `pycocotools`
+   - RAG/Agents: `langchain`, `langgraph`, `llama-index`, `haystack`, `semantic-router`
+   - Serving: `fastapi`, `bentoml`, `mlflow`, `onnxruntime`, `tritonclient`
+   - Queues: `celery`, `rq`, `kombu`, `aiokafka`, `pika`
+   - Vector DB: `qdrant-client`, `weaviate-client`, `faiss-cpu`, `chromadb`, `psycopg[vector]`
+   - Infra: `docker`, K8s manifests/Helm, `pulumi`/`terraform`
+   - Testing & Quality: `pytest`, `hypothesis`, `ruff`, `black`, `isort`, `mypy`
+
+16) LLM Model Catalog & Costs (budgeting)
+   - OpenAI (GPT-5/pro/mini/nano, GPT-4.1 FT, o4-mini, realtime, image, AgentKit billing)
+   - Anthropic (Opus 4.1, Sonnet 4.5, Haiku 4.5; batch/long-context)
+   - Google Gemini (2.5 Pro/Flash/Flash-Lite; Live/grounding notes)
+   - Groq (Llama 3.x SKUs on LPU; high TPS pricing examples)
+   - Cohere (Command family & enterprise agentic)
+   - Agent frameworks (OpenAI AgentKit/Assistants; Claude Agent SDK/Skills; Vertex Agent Builder/Engine)
+
+17) Computer Vision (quick index)
+   - OpenCV pipelines (filtering, morphology, contours), camera models
+   - Detection/tracking (YOLOvX, FasterRCNN, SORT/DeepSORT/ByteTrack)
+   - ReID/metrics (cosine/triplet, feature extraction/matching)
+   - Realtime & edge (ONNX/TensorRT, Jetson, RTSP/RTMP, muxing)
+
+18) Testing & Observability (cross-stack)
+   - Unit/integration/contract; schema/JSON contract
+   - Load (Locust/K6/JMeter); chaos
+   - Traces/spans (OpenTelemetry), structured logs, SLOs/error budgets
+   - Red/blue prompts; jailbreak suites; hallucination evals (Ragas/TruLens)
+
+19) Study/Build Roadmap (suggested)
+   - Python Core → Async → Typing → Testing
+   - Backend (FastAPI/Django) + Node/Express
+   - DBs (SQL+Mongo) → Cache/Queues → System Design
+   - ML → DL → Time-Series → CV (optional)
+   - GenAI: embeddings → vector DB → RAG → agents → serving
+   - DevOps & Security → Cost/Perf → Observability
+   - React+TS for UIs
+   - Iterate with SOLID, patterns, IaC
+
+
